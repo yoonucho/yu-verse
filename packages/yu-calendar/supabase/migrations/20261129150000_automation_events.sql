@@ -1,9 +1,10 @@
--- Draft only: review and apply through the project's approved DB workflow.
+-- Applied manually through the Supabase Dashboard SQL Editor on 2026-12-07.
+-- Reconcile remote migration history before running Supabase CLI migrations.
 ALTER TABLE public.yu_calendar
   ADD COLUMN IF NOT EXISTS automation_key text;
 
--- Keep anonymous calendar CRUD while preventing clients from forging the marker.
-REVOKE INSERT, UPDATE ON TABLE public.yu_calendar FROM PUBLIC, anon, authenticated;
+-- Preserve calendar CRUD while removing unrelated table privileges and protecting the marker.
+REVOKE ALL PRIVILEGES ON TABLE public.yu_calendar FROM PUBLIC, anon, authenticated;
 GRANT SELECT, DELETE ON TABLE public.yu_calendar TO anon, authenticated;
 GRANT INSERT (id, title, start, "end", "extendedProps")
   ON TABLE public.yu_calendar TO anon, authenticated;
