@@ -11,9 +11,8 @@ export type YuCalendarRowUpdate = TablesUpdate<"yu_calendar">;
 export const fetchEventsFromSupabase = async (): Promise<YuCalendarRow[]> => {
   const supabase = createServerSupabaseClient();
   const { data, error } = await supabase.from("yu_calendar").select("*");
-  console.log("fetch", data);
   if (error) {
-    console.error("error", error);
+    console.error("Calendar events could not be fetched");
     return [];
   }
 
@@ -27,10 +26,8 @@ export const addEventToSupabase = async (
   const { data, error } = await supabase
     .from("yu_calendar" as const)
     .insert([event]);
-  console.log("add", event);
   if (error) {
-    console.error("error", error);
-    return;
+    throw new Error("Calendar event could not be added");
   }
   return data;
 };
@@ -48,11 +45,8 @@ export const updateEventToSupabase = async (
       end: event.end,
     })
     .eq("id", event.id);
-  console.log("update", event);
-
   if (error) {
-    console.error("error", error);
-    return;
+    throw new Error("Calendar event could not be updated");
   }
   return data;
 };
@@ -67,8 +61,7 @@ export const deleteEventFromSupabase = async (
     .eq("id", eventId);
 
   if (error) {
-    console.error("error", error);
-    return;
+    throw new Error("Calendar event could not be deleted");
   }
 
   return data;
@@ -92,9 +85,6 @@ export const fetchEventsByDateRange = async (
   );
   const endISODateStr = format(endOfDayDate, "yyyy-MM-dd'T'HH:mm:ss.SSSxxx");
 
-  console.log("startDate:", startISODateStr, typeof startISODateStr);
-  console.log("endDate:", endISODateStr);
-
   const { data, error } = await supabase
     .from("yu_calendar")
     .select("*")
@@ -104,7 +94,7 @@ export const fetchEventsByDateRange = async (
     .order("start", { ascending: true });
 
   if (error) {
-    console.error("이벤트를 가져오는 중 오류 발생:", error);
+    console.error("Calendar events could not be fetched by date range");
     throw new Error("이벤트를 가져오는 중 오류가 발생했습니다.");
   }
 
@@ -116,14 +106,13 @@ export const fetchEventsByDateRange = async (
 export const keepAliveToSupabase = async (): Promise<void> => {
   const supabase = await createServerSupabaseClient();
   // yu_calendar 테이블에서 아무거나 1개만 조회
-  const { data, error } = await supabase
+  const { error } = await supabase
     .from("yu_calendar")
     .select("id")
     .limit(1);
 
   if (error) {
-    console.error("keep-alive error", error);
+    console.error("Calendar keep-alive query failed");
     return;
   }
-  console.log("keep-alive success", data);
 };

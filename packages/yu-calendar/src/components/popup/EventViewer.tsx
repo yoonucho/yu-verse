@@ -28,6 +28,16 @@ type Briefing = {
   items: NewsItem[];
 };
 
+const isSafeHttpUrl = (value: string): boolean => {
+  try {
+    const url = new URL(value);
+    return ["http:", "https:"].includes(url.protocol) &&
+      Boolean(url.hostname) && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+};
+
 /** URL 패턴을 감지하여 텍스트를 React 노드 배열로 변환하는 함수 */
 const renderTextWithLinks = (text: string) => {
   const urlPattern = /(https?:\/\/[^\s]+)/g;
@@ -225,15 +235,19 @@ const EventViewer: React.FC<EventViewerProps> = ({
               {parsed.items.map((item, index) => (
                 <li key={index} className={styles.descriptionItem}>
                   <span className={styles.category}>{item.category}</span>
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.link}
-                    title={item.headline}
-                  >
-                    {item.headline}
-                  </a>
+                  {isSafeHttpUrl(item.url) ? (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={styles.link}
+                      title={item.headline}
+                    >
+                      {item.headline}
+                    </a>
+                  ) : (
+                    <span>{item.headline}</span>
+                  )}
                 </li>
               ))}
             </ul>

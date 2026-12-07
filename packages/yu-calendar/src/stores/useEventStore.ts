@@ -29,8 +29,8 @@ const useEventStore = create<EventState>((set) => ({
       const insertPayload = toInsertPayload(newEvent);
       await addEventToSupabase(insertPayload);
       set((state) => ({ events: [...state.events, newEvent] }));
-    } catch (error) {
-      console.error("Error adding event:", error);
+    } catch {
+      console.error("Calendar event add failed");
     }
   },
   updateEvent: async (event) => {
@@ -41,8 +41,8 @@ const useEventStore = create<EventState>((set) => ({
       set((state) => ({
         events: state.events.map((e) => (e.id === event.id ? event : e)),
       }));
-    } catch (error) {
-      console.error("Error updating event:", error);
+    } catch {
+      console.error("Calendar event update failed");
     }
   },
   deleteEvent: async (eventId) => {
@@ -51,8 +51,8 @@ const useEventStore = create<EventState>((set) => ({
       set((state) => ({
         events: state.events.filter((e) => e.id !== eventId),
       }));
-    } catch (error) {
-      console.error("Error deleting event:", error);
+    } catch {
+      console.error("Calendar event delete failed");
     }
   },
   setSelectedEvent: (event) => set({ selectedEvent: event }),
