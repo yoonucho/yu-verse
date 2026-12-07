@@ -8,14 +8,16 @@
 - **메인 캘린더 이벤트 팝업 기능 구현**: 캘린더 내 이벤트 클릭 시 상세 정보 및 조작 팝업 제공 (Zustand 스토어 기반 UI 제어)
 - **공휴일, 이벤트 날짜 검색 기능 구현**: Nager.Date API와 연동해 공휴일 정보를 제공하고, 특정 타겟 요일/이벤트 날짜를 빠르게 찾는 Result Info 전용 페이지 도입
 - **상태 분리 및 로딩 최적화**: 이벤트, 공휴일, 로딩, 메뉴 등 다양한 데이터 및 UI 상태를 Zustand 스토어로 세분화하여 관리
+- **OpenClaw 자동화 연동**: 뉴스 브리핑과 멜론 TOP10 데이터를 전용 API로 받아 날짜별 캘린더 이벤트로 등록
 
 ## 개발 환경 및 기술 스택
 
 [![StackShare](http://img.shields.io/badge/tech-stack-0690fa.svg?style=flat)](https://stackshare.io/yoonucho/yu-calendar)
 
-- **Framework** : Node.js (>=18.18.0), Next.js 14
+- **Node.js** : 로컬 버전 고정 없음 (현재 개발 환경 24.19.0), Vercel 빌드 및 런타임 26.x
+- **Framework** : Next.js 14
 - **Language** : TypeScript
-- **Database** : Supabase V2.0
+- **Database** : Supabase (JavaScript client v2)
 - **State Management** : Zustand
 - **Major Libraries** : `@fullcalendar/react`, `date-fns`, `react-datepicker`
 - **상세기술스택** : (https://stackshare.io/yoonucho/yu-calendar)
@@ -23,11 +25,24 @@
 ## 아키텍처 및 데이터 흐름
 
 - **Zustand 전역 상태 관리**: `useEventStore`, `useHolidayStore`, `usePopupStore` 등 도메인과 UI 역할별로 스토어를 나누어 이벤트, 공휴일, 팝업 상태를 관리
-- **Supabase Server Actions & Type Safety**: Next.js 14의 Server Actions(`supabaseEventsActions.ts`)를 활용하여 데이터베이스와의 통신(CRUD)을 서버 사이드에서 처리. UI 상태(`EventApi`)와 DB 상태(`YuCalendarRowInsert/Update`) 간 타입 매핑 및 데이터 직렬화/역직렬화 적용
+- **캘린더 CRUD**: Next.js Server Actions(`src/actions/supabaseEventsActions.ts`)에서 Supabase를 조회·등록·수정·삭제하고, FullCalendar 이벤트 타입과 DB 행 타입을 매핑
+- **OpenClaw 자동 등록**: 외부 Python 작업이 `POST /api/automation/news` 또는 `POST /api/automation/melon`을 호출. Route Handler가 Bearer 토큰, 요청 형식과 크기를 검증하고 날짜 기반 UUIDv5를 생성한 뒤 서버 전용 Supabase 클라이언트로 RPC를 호출해 멱등 등록
+- **권한 경계**: 자동화 API는 서버 전용 `SUPABASE_SERVICE_ROLE_KEY`와 `AUTOMATION_API_TOKEN`을 사용합니다. 두 값은 브라우저용 환경변수로 노출하지 않습니다.
+
+```mermaid
+flowchart LR
+  Browser[캘린더 브라우저] --> Actions[Server Actions]
+  Actions --> CalendarDB[(Supabase yu_calendar)]
+  OpenClaw[OpenClaw Python 작업] -->|Bearer 인증 POST| Routes[Automation Route Handlers]
+  Routes --> Validate[요청 검증 및 UUIDv5 생성]
+  Validate --> RPC[service_role 전용 upsert RPC]
+  RPC --> CalendarDB
+```
 
 ## API 및 외부 연동
 
 - [Nager.Date API (공휴일 데이터)](https://date.nager.at/Api)
+- OpenClaw 자동화 API: `POST /api/automation/news`, `POST /api/automation/melon`
 
 ## Trouble Shooting & Dev Notes
 

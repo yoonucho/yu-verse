@@ -4,6 +4,10 @@
       "dependsOn": [
         "^build"
       ],
+      "passThroughEnv": [
+        "AUTOMATION_API_TOKEN",
+        "SUPABASE_SERVICE_ROLE_KEY"
+      ],
       "outputs": [
         ".next/**"
       ]
