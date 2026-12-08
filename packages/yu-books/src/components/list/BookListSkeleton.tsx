@@ -1,6 +1,6 @@
 import React from 'react';
 import BookListItemSkeleton from '../item/BookListItemSkeleton';
-import styles from '../../app/book-list/page.module.css';
+import styles from '@/app/page.module.css';
 
 const BookListSkeleton = () => {
   return (

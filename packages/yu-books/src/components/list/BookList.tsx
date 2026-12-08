@@ -4,7 +4,7 @@ import Image from "next/image";
 
 import { FormattedBookListInfo } from "@/types/BookInfo";
 import BookListItem from "@/components/item/BookListItem";
-import styles from "@/app/book-list/page.module.css";
+import styles from "@/app/page.module.css";
 
 type BookListProps = {
   books: FormattedBookListInfo[];

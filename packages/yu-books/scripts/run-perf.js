@@ -1,7 +1,7 @@
 /*
  Simple performance runner for yu-books using Playwright.
  Usage:
-   pnpm --filter yu-books perf:dev -- --baseURL=http://127.0.0.1:3000 --paths=/book-list,/book-list?query=react --label=feature/yoonu
+   pnpm --filter yu-books perf:dev -- --baseURL=http://127.0.0.1:3000 --paths=/,/?query=react --label=feature/yoonu
  Requires local dev server running at baseURL.
 */
 
@@ -71,7 +71,7 @@ async function measureOnce(browser, baseURL, urlPath) {
 async function main() {
   const args = parseArgs();
   const baseURL = args.baseURL || 'http://127.0.0.1:3000';
-  const paths = (args.paths ? args.paths.split(',') : ['/book-list']).map((p) => (p.startsWith('/') ? p : '/' + p));
+  const paths = (args.paths ? args.paths.split(',') : ['/']).map((p) => (p.startsWith('/') ? p : '/' + p));
   const label = args.label || execSync('git rev-parse --abbrev-ref HEAD').toString().trim();
   const commit = execSync('git rev-parse HEAD').toString().trim();
 

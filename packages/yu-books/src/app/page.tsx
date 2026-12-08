@@ -7,16 +7,25 @@ import SearchResults from "@/components/list/SearchResults";
 import styles from "@/app/page.module.css";
 import { buildEffectiveQuery } from "@/utils/search";
 
+const getSearchParam = (value: string | string[] | undefined) =>
+  Array.isArray(value) ? value[0] ?? "" : value ?? "";
+
 // This is now a Server Component
 export default function BookListPage({
   searchParams,
 }: {
   searchParams: { [key: string]: string | string[] | undefined };
 }) {
-  const query = (searchParams?.query as string) || "";
-  const keyword = (searchParams?.keyword as string) || "";
-  const page = Number((searchParams?.page as string) || "1");
-  const sort = ((searchParams?.sort as string) || "") as "" | "asc" | "desc";
+  const query = getSearchParam(searchParams.query);
+  const keyword = getSearchParam(searchParams.keyword);
+  const requestedPage = Number(getSearchParam(searchParams.page) || "1");
+  const page =
+    Number.isSafeInteger(requestedPage) && requestedPage > 0
+      ? requestedPage
+      : 1;
+  const requestedSort = getSearchParam(searchParams.sort);
+  const sort: "" | "asc" | "desc" =
+    requestedSort === "asc" || requestedSort === "desc" ? requestedSort : "";
 
   const effectiveQuery = buildEffectiveQuery(query, keyword);
   const apiQuery = query || keyword;
