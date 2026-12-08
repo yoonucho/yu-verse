@@ -8,24 +8,14 @@
 .inner {
 	overflow-x: auto;
 	display: flex;
-	justify-content: center;
+	justify-content: space-between;
 	flex-wrap: nowrap;
+	gap: 5px;
+	margin: 0 20px;
 }
 
 .inner > div {
-	display: flex;
-	gap: 5px;
-}
-
-.inner > div + div {
-	margin-left: 5px;
-}
-.inner > div + button {
-	margin-left: 5px;
-}
-
-.inner button + button {
-	margin-left: 5px;
+	display: contents;
 }
 
 .tagButtonContainer {
@@ -94,5 +84,6 @@
 @media screen and (max-width: 640px) {
 	.inner {
 		justify-content: flex-start;
+		margin: 0;
 	}
 }
