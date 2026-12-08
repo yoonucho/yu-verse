@@ -16,6 +16,7 @@ type DatePickerBarProps = {
   setStartDate: (date: Date) => void;
   setEndDate: (date: Date) => void;
   onSearch: () => void;
+  onReset?: () => void;
 };
 
 const DatePickerBar: React.FC<DatePickerBarProps> = ({
@@ -24,6 +25,7 @@ const DatePickerBar: React.FC<DatePickerBarProps> = ({
   setStartDate,
   setEndDate,
   onSearch,
+  onReset,
 }) => {
   const isRangeSelected = startDate && endDate;
   const isRangeAllSelected = isRangeSelected && startDate !== endDate;
@@ -46,6 +48,7 @@ const DatePickerBar: React.FC<DatePickerBarProps> = ({
   const handleReset = () => {
     setStartDate(null);
     setEndDate(null);
+    onReset?.();
   };
 
   return (
