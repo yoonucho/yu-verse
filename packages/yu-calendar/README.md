@@ -42,7 +42,7 @@ flowchart LR
 ## API 및 외부 연동
 
 - [Nager.Date API (공휴일 데이터)](https://date.nager.at/Api)
-- OpenClaw 자동화 API: `POST /api/automation/news`, `POST /api/automation/melon`
+- OpenClaw 자동화 API: `POST /api/automation/news`, `POST /api/automation/melon`; 멜론 조회는 `GET /api/automation/melon?record_date=YYYY-MM-DD`를 사용하며 응답은 `{ "ok": true, "description": "..." }` 형식입니다. 모든 요청에 `Authorization: Bearer <AUTOMATION_API_TOKEN>`이 필요합니다.
 
 ## Trouble Shooting & Dev Notes
 
