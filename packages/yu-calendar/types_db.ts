@@ -5,31 +5,28 @@ export type Database = {
 		Tables: {
 			yu_calendar: {
 				Row: {
-					end?: string | null;
-					extendedProps?: {
-						description: string;
-					};
+					end: string | null;
+					extendedProps: Json | null;
 					id: string;
-					start: string;
+					start: string | null;
 					title: string;
+					automation_key: string | null;
 				};
 				Insert: {
 					end?: string | null;
-					extendedProps?: {
-						description: string;
-					};
+					extendedProps?: Json | null;
 					id?: string;
-					start?: string;
+					start?: string | null;
 					title: string;
+					automation_key?: string | null;
 				};
 				Update: {
 					end?: string | null;
-					extendedProps?: {
-						description: string;
-					};
+					extendedProps?: Json | null;
 					id?: string;
-					start?: string;
+					start?: string | null;
 					title?: string;
+					automation_key?: string | null;
 				};
 				Relationships: [];
 			};
@@ -38,7 +35,17 @@ export type Database = {
 			[_ in never]: never;
 		};
 		Functions: {
-			[_ in never]: never;
+			upsert_automation_event: {
+				Args: {
+					p_id: string;
+					p_automation_key: string;
+					p_title: string;
+					p_start: string;
+					p_end: string | null;
+					p_extended_props: Json;
+				};
+				Returns: boolean;
+			};
 		};
 		Enums: {
 			[_ in never]: never;

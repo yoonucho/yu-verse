@@ -29,8 +29,8 @@ const useEventStore = create<EventState>((set) => ({
       const insertPayload = toInsertPayload(newEvent);
       await addEventToSupabase(insertPayload);
       set((state) => ({ events: [...state.events, newEvent] }));
-    } catch (error) {
-      console.error("Error adding event:", error);
+    } catch {
+      console.error("Calendar event add failed");
     }
   },
   updateEvent: async (event) => {
@@ -41,8 +41,8 @@ const useEventStore = create<EventState>((set) => ({
       set((state) => ({
         events: state.events.map((e) => (e.id === event.id ? event : e)),
       }));
-    } catch (error) {
-      console.error("Error updating event:", error);
+    } catch {
+      console.error("Calendar event update failed");
     }
   },
   deleteEvent: async (eventId) => {
@@ -51,8 +51,8 @@ const useEventStore = create<EventState>((set) => ({
       set((state) => ({
         events: state.events.filter((e) => e.id !== eventId),
       }));
-    } catch (error) {
-      console.error("Error deleting event:", error);
+    } catch {
+      console.error("Calendar event delete failed");
     }
   },
   setSelectedEvent: (event) => set({ selectedEvent: event }),
@@ -68,12 +68,16 @@ const useEventStore = create<EventState>((set) => ({
     const data = await fetchEventsFromSupabase();
     set((state) => {
       const newEvents = data.map((event) => fromRowToEvent(event));
-      const existingEventIds = new Set(state.events.map((event) => event.id));
-      const uniqueEvents = [
-        ...state.events,
-        ...newEvents.filter((event) => !existingEventIds.has(event.id)),
-      ];
-      return { events: uniqueEvents };
+      const mergedById = new Map<string, any>();
+
+      for (const event of state.events) {
+        if (event?.id) mergedById.set(event.id, event);
+      }
+      for (const event of newEvents) {
+        if (event?.id) mergedById.set(event.id, event);
+      }
+
+      return { events: Array.from(mergedById.values()) };
     });
     setIsLoading(false);
   },
