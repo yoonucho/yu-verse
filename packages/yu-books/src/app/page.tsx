@@ -8,7 +8,6 @@ import { formatDate, formatPriceWithComma } from "@/utils";
 import Header from "@/components/header/Header";
 import BookList from "@/components/list/BookList";
 import Pagination from "@/components/pagination/Pagination";
-import Loading from "@/components/icons/LoadingIcon";
 import BookListSkeleton from "@/components/list/BookListSkeleton";
 import styles from "./page.module.css";
 import { buildEffectiveQuery } from "@/utils/search";
@@ -140,12 +139,7 @@ export default async function BookListPage({
         {query || keyword ? (
           <Suspense
             key={effectiveQuery + page + sort}
-            fallback={
-              <>
-                {/* <div className={styles.loadingContainer}><Loading /><p className={styles.loadingText}>잠시만 기다리세요! ...</p></div> */}
-                <BookListSkeleton />
-              </>
-            }
+            fallback={<BookListSkeleton />}
           >
             <BookData
               query={apiQuery}
