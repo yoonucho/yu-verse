@@ -1,7 +1,7 @@
 .iconContainer {
 	position: absolute;
 	top: 50%;
-	left: 20px;
+	left: 0;
 	display: flex;
 	align-items: center;
 	justify-content: center;

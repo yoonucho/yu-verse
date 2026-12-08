@@ -12,7 +12,7 @@
 	bottom: 0;
 	/* width: 100%; */
 	max-width: 700px;
-	min-width: 320px;
+	min-width: 0;
 	height: 100%;
 	margin: 0 20px;
 	padding: 10px 20px;
