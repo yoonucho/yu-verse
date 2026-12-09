@@ -1,6 +1,8 @@
 # 사이드프로젝트 - YU 책 찾기
 
-https://gist.github.com/user-attachments/assets/14294ac0-26ac-4919-ab4c-c991b0b75926
+
+https://github.com/user-attachments/assets/380425c8-4939-44ed-9b8c-56805ae7d603
+
 
 ## 주요 기능
 
