@@ -1,6 +1,8 @@
 # 사이드프로젝트 - YU 캘린더
 
-[![preview](https://github.com/yoonucho/yu-calendar/assets/2981954/0d656087-024f-4bc2-8723-d537e376976f)](https://github.com/user-attachments/assets/75e5e7e1-9d32-455a-8f19-776c4b3ab094)
+https://github.com/user-attachments/assets/9afc5765-c71f-4e6f-b8b3-eb1dbe61fd11
+
+
 
 ## 주요 기능
 
