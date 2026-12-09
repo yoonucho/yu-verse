@@ -2,7 +2,7 @@
 
 https://github.com/user-attachments/assets/9afc5765-c71f-4e6f-b8b3-eb1dbe61fd11
 
-
+공휴일과 개인 일정, OpenClaw가 등록하는 뉴스 브리핑·멜론 TOP10 이벤트를 날짜별 캘린더에서 확인할 수 있습니다. 개인 일정의 생성·조회·수정·삭제는 Supabase에 저장하고, 캘린더와 팝업의 UI 상태는 Zustand로 관리합니다. OpenClaw는 인증된 자동화 API를 통해 이벤트를 등록하며, 멜론 발송 작업은 API에서 해당 날짜의 설명을 조회합니다.
 
 ## 주요 기능
 
@@ -22,6 +22,7 @@ https://github.com/user-attachments/assets/9afc5765-c71f-4e6f-b8b3-eb1dbe61fd11
 - **Database** : Supabase (JavaScript client v2)
 - **State Management** : Zustand
 - **Major Libraries** : `@fullcalendar/react`, `date-fns`, `react-datepicker`
+- **외부 연동** : Nager.Date 공휴일 API와 OpenClaw Python 자동화 작업을 연동합니다. OpenClaw는 인증된 API로 뉴스 브리핑·멜론 TOP10 이벤트를 등록하며, YU Calendar 저장소 외부에서 실행됩니다.
 - **상세기술스택** : (https://stackshare.io/yoonucho/yu-calendar)
 
 ## 아키텍처 및 데이터 흐름
