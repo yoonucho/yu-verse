@@ -25,13 +25,13 @@ export const metadata: Metadata = {
 		template: "YU책찾기 | %s",
 		default: "YU책찾기 페이지",
 	},
-	description: "YU책찾기",
+	description: "도서명과 관심 분야로 검색하고, 가격순으로 정렬해 원하는 책을 찾아보세요.",
 	icons: {
 		icon: "/favicon.ico",
 	},
 	openGraph: {
 		title: "YU책찾기",
-		description: "YU책찾기",
+		description: "도서명과 관심 분야로 검색하고, 가격순으로 정렬해 원하는 책을 찾아보세요.",
 		siteName: "YU책찾기",
 		images: { url: "https://yu-books.vercel.app/assets/images/yu-open-graph.png" },
 		url: "https://yu-books.vercel.app",
