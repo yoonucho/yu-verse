@@ -24,13 +24,13 @@ export const metadata: Metadata = {
 		template: "YU캘린더 | %s",
 		default: "YU캘린더 검색 페이지",
 	},
-	description: "현재는 공휴일 검색만 가능합니다!",
+	description: "개인 일정과 공휴일을 관리하고, 뉴스 브리핑과 멜론 TOP10을 한 화면에서 확인하는 캘린더 서비스입니다.",
 	icons: {
 		icon: "/favicon.ico",
 	},
 	openGraph: {
 		title: "YU캘린더",
-		description: "현재는 공휴일 검색만 가능합니다!",
+		description: "개인 일정과 공휴일을 관리하고, 뉴스 브리핑과 멜론 TOP10을 한 화면에서 확인하는 캘린더 서비스입니다.",
 		siteName: "YU캘린더",
 		images: { url: "https://yu-calendar.vercel.app/assets/images/yu-open-graph.png" },
 		url: "https://yu-calendar.vercel.app",
