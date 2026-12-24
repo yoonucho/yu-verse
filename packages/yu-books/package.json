@@ -23,8 +23,5 @@
     "@types/lodash": "^4.17.6",
     "lodash": "^4.17.21",
     "zustand": "^4.5.2"
-  },
-  "devDependencies": {
-    "jest-environment-jsdom": "^29.7.0"
   }
 }
